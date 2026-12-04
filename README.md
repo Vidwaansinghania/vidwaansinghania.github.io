@@ -1,44 +1,46 @@
 # vidwaansinghania.github.io
 
-The personal website of Vidwaan Singhania, a BCom student at UVic Gustavson working in finance and consulting, with AI tools in both.
+The personal website of Vidwaan Singhania, a BCom student at UVic Gustavson working toward finance and consulting, with AI tools in both.
 
 **[vidwaansinghania.github.io](https://vidwaansinghania.github.io/)**
 
-![The home page](assets/img/preview.jpg)
+![The home page](assets/preview.jpg)
 
 ## What's on the site
 
-| Section | Contents |
+| Page | Contents |
 |---|---|
-| Intro | One line on what I do, and a 3D corridor of the report covers |
-| Work | Multi-agent equity research shown with real pages from the reports and the white paper, plus the six-stock comparison; then sample reports, the I to E method and open-source AI skills |
-| Equity research | A second page with every public report as a PDF: the Method 1 reports (one analyst) and the multi agent reports (ten agents), each with a cover page, a rating filter and a table of the companies both methods cover |
-| Skills | Finance, consulting and technology skills, each paired with where it was used |
-| Experience | Internships and paid roles, organizations founded and led, case competitions |
-| Contact | LinkedIn |
+| Work | Four projects, each a sculpture made of particles that melts into the next. Ten-agent research is a courtroom: evidence, a bull and a bear, and a judge who settles the rating. Equity research is a bull and a bear among the logos of the 33 companies covered. Then the I to E consulting method and fourteen open-source AI skills. Each opens a page with sample reports, a table and links |
+| About | Background, skills, experience, leadership and case competitions |
+| Equity research | A separate page with every public report as a PDF, a rating filter and a table of the companies both methods cover. It keeps its original design |
 
 ## How it's built
 
-- Plain HTML, CSS and a small script. No framework and no build step.
-- The page is complete without JavaScript. With it, the report pages in the Work section spread apart as you scroll to them, and the nav marks the section you're reading. The motion is off for visitors who ask for reduced motion.
-- Light and dark themes follow the system setting, with a toggle that remembers the visitor's choice.
-- Fonts are subset and self-hosted, so the page makes no third-party requests.
+- Plain HTML, CSS and JavaScript with raw WebGL. No framework, no libraries and no build step.
+- Each sculpture is tens of thousands of points moved on the graphics card. The courtroom is laid out and moved frame by frame in a script. Moving the cursor stirs the particles.
+- Company logos are turned into coloured particles by sampling the images.
+- Visitors who ask for reduced motion see the finished courtroom scene without the animation.
+- Headlines use Bahnschrift where it is installed and Source Sans 3 everywhere else. Fonts are self-hosted, so the site makes no third-party requests.
 - Served by GitHub Pages from the `main` branch.
 
 ```
-index.html          the home page
-equity-research.html  the equity research page
-404.html            not-found page
-about.html          redirect to /
-experience.html     redirect to /#experience
-assets/style.css    all styles; colour and type tokens are at the top
-assets/main.js      report pages on scroll, section highlighting, theme toggle
-assets/equity.js    rating filter on the equity research page
-assets/fonts/       Source Serif 4, Source Sans 3 and JetBrains Mono, with their licences
-assets/img/         portrait, photo, report page images, favicon, share card and the screenshot above
-assets/img/er/      cover images for the reports
+index.html          the page: intro, work view and About
+app.js              the projects, their pages, routing and the intro
+scene.js            the sky, particle drawing, cursor camera and stirring
+shapes.js           the project sculptures and the particle company logos
+court.js            the ten-agent courtroom
+beasts.js           the bull and bear models
+style.css           type, layout and colours
+assets/             photos, report covers, favicon and share image
+assets/logos/       company logos
+assets/fonts/       JetBrains Mono, Source Sans 3 and Source Serif 4, with their licences
+assets/img/         images for the equity research page and the older pages
 papers/             white paper and sample reports (PDF)
-papers/equity-research/  the Method 1 and multi agent reports (PDF)
+papers/equity-research/   the Method 1 and multi agent reports (PDF)
+equity-research.html, assets/style.css, assets/main.js, assets/equity.js
+                    the equity research page, with its own styles
+about.html, experience.html, 404.html
+                    redirects and the not-found page
 ```
 
 ## Run it locally
@@ -47,10 +49,12 @@ papers/equity-research/  the Method 1 and multi agent reports (PDF)
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000. Opening `index.html` straight from disk won't load the fonts.
+Then open http://localhost:8000. Opening `index.html` straight from disk won't work, because the page loads its scripts and images as separate files.
 
 ## Credits and licence
 
 Source Serif 4, Source Sans 3 and JetBrains Mono are under the SIL Open Font License; the licence texts are in `assets/fonts/`.
+
+Company logos are trademarks of their owners. They appear only to identify the companies covered by my research, with no affiliation or endorsement. They come from Wikipedia, Wikimedia Commons and the companies' own sites.
 
 Site content and the PDFs in `papers/` are © 2026 Vidwaan Singhania. The reports are student research for educational purposes and are not investment advice.
