@@ -358,7 +358,7 @@
     var running = false, on = false;
     function loop(ms) { if (!running) return; frame(ms); requestAnimationFrame(loop); }
     function sync() {
-      var want = !stage.hidden && title.textContent === 'Equity research';
+      var want = !stage.hidden && document.body.classList.contains('in-showcase') && title.textContent === 'Equity research';
       if (want === on) return;
       on = want;
       front.classList.toggle('is-on', on);
@@ -371,6 +371,7 @@
     addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(build, 220); });
     new MutationObserver(sync).observe(title, { childList: true, characterData: true, subtree: true });
     new MutationObserver(sync).observe(stage, { attributes: true, attributeFilter: ['hidden'] });
+    new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
     build(); sync();
   };
 })();

@@ -10,7 +10,7 @@ The personal website of Vidwaan Singhania, a BCom student at UVic Gustavson work
 
 | Page | Contents |
 |---|---|
-| Work | Four projects, each a sculpture made of particles that melts into the next. Ten-agent research is a courtroom: evidence, a bull and a bear, and a judge who settles the rating. Equity research is a bull and a bear among the logos of the 33 companies covered. Then the I to E consulting method and fourteen open-source AI skills. Each opens a page with sample reports, a table and links |
+| Home | Opens with who I am and what I am looking for, then the showcase: four projects, each a sculpture made of particles that melts into the next. Ten-agent research is a courtroom: evidence, a bull and a bear, and a judge who settles the rating. Equity research is a bull and a bear among the logos of the 33 companies covered. Then the I to E consulting method and fourteen open-source AI skills. Each opens a page with sample reports, a table and links |
 | About | Background, skills, experience, leadership and case competitions |
 | Equity research | A separate page with every public report as a PDF, a rating filter and a table of the companies both methods cover |
 

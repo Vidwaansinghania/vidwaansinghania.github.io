@@ -71,6 +71,9 @@
 
   var index = 0, swapTimer;
   var stage = $('stage'), sheet = $('sheet'), about = $('about');
+  var landing = $('landing'), space = $('landingSpace'), showing = false, firstRoute = true, wasLanding = false;
+  /* the landing page opens with the About hero and the Who row; the showcase follows */
+  landing.querySelector('.landing__inner').append(about.querySelector('.hero').cloneNode(true), about.querySelector('.row--who').cloneNode(true));
   var text = stage.querySelector('.stage__text'), progress = $('progress');
 
   function el(tag, attrs, kids) {
@@ -100,7 +103,7 @@
     var p = PROJECTS[index];
     [].forEach.call(progress.children, function (b, n) { if (n === index) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     $('view').href = '#/work/' + p.slug;
-    if (Scene) Scene.morph(p.shape);
+    if (Scene && !holdsRange()) Scene.morph(p.shape);
     clearTimeout(swapTimer);
     if (instant) { fill(p); text.classList.remove('is-out'); return; }
     text.classList.add('is-out');
@@ -112,7 +115,7 @@
     var box = $('sheetInner');
     box.className = 'sheet__inner project';
     box.textContent = '';
-    box.append(el('a', { class: 'back', href: '#/' }, [el('i', { 'aria-hidden': 'true' }, '‹'), 'To index']));
+    box.append(el('a', { class: 'back', href: '#/work' }, [el('i', { 'aria-hidden': 'true' }, '‹'), 'To index']));
     box.append(el('h2', {}, p.headline));
     if (p.shot) {
       var frame = el('div', { class: 'shot__frame shot__frame--' + p.shot.cls });
@@ -142,15 +145,38 @@
     box.append(el('a', { class: 'next', href: '#/work/' + next.slug }, [el('span', {}, 'Next project'), el('b', {}, next.title)]));
   }
 
+  /* the scene shows the mountains behind the intro and the current project once the showcase is reached */
+  function holdsRange() { return !stage.hidden && !showing; }
+  function syncScene() {
+    if (!Scene || stage.hidden) return;
+    if (showing) { Scene.morph(PROJECTS[index].shape); Scene.dim(1); } else { Scene.morph('range'); Scene.dim(.9); }
+  }
+  function setShowcase(v) {
+    if (v === showing) return;
+    showing = v;
+    document.body.classList.toggle('in-showcase', v);
+    syncScene();
+  }
+  function checkShowcase() { setShowcase(!landing.hidden && space.getBoundingClientRect().top < innerHeight * .55); }
+  landing.addEventListener('scroll', checkShowcase, { passive: true });
+  /* wheel turns over the carousel's own controls still scroll the page beneath them */
+  stage.addEventListener('wheel', function (e) { if (!landing.hidden) landing.scrollTop += e.deltaY; }, { passive: true });
+  function toLanding(target, smooth) {
+    landing.scrollTo({ top: target === 'work' ? space.offsetTop : 0, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+  }
+
   function route() {
     var h = location.hash.replace(/^#\/?/, '');
     var m = h.match(/^work\/([\w-]+)/);
     var found = -1;
     if (m) PROJECTS.forEach(function (p, i) { if (p.slug === m[1]) found = i; });
-    var isAbout = h === 'about';
+    var isAbout = h === 'about', onLanding = !isAbout && found < 0;
 
-    stage.hidden = isAbout || found > -1;
-    document.body.classList.toggle('is-sheet', stage.hidden);
+    stage.hidden = !onLanding;
+    landing.hidden = !onLanding;
+    document.body.classList.toggle('is-sheet', !onLanding);
+    document.body.classList.toggle('on-landing', onLanding);
+    if (!onLanding) { showing = false; document.body.classList.remove('in-showcase'); }
     sheet.hidden = found < 0;
     about.hidden = !isAbout;
     document.querySelectorAll('[data-nav]').forEach(function (a) {
@@ -168,24 +194,38 @@
       document.title = 'About - Vidwaan Singhania';
       if (Scene) { Scene.morph('range'); Scene.dim(.9); }
     } else {
-      show(index, true);
       document.title = 'Vidwaan Singhania';
-      if (Scene) Scene.dim(1);
+      toLanding(h === 'work' ? 'work' : 'top', wasLanding);
+      checkShowcase();
+      show(index, true);
+      syncScene();
     }
+    wasLanding = onLanding;
+    if (firstRoute) { firstRoute = false; if (Scene) Scene.settle(); }
   }
 
+  /* the menu's own links scroll the landing page when you are already on it */
+  document.querySelectorAll('.top a[href="#/"], .top a[href="#/work"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (landing.hidden) return;
+      e.preventDefault();
+      var t = a.getAttribute('href');
+      toLanding(t === '#/work' ? 'work' : 'top', true);
+      try { history.replaceState(null, '', t); } catch (x) {}
+    });
+  });
   $('prev').addEventListener('click', function () { show(index - 1); });
   $('next').addEventListener('click', function () { show(index + 1); });
   addEventListener('hashchange', route);
   addEventListener('keydown', function (e) {
     if (document.body.classList.contains('is-gated')) return;
-    if (e.key === 'Escape' && stage.hidden) location.hash = '#/';
-    if (stage.hidden) return;
+    if (e.key === 'Escape' && stage.hidden) location.hash = '#/work';
+    if (stage.hidden || !showing) return;
     if (e.key === 'ArrowRight') show(index + 1);
     if (e.key === 'ArrowLeft') show(index - 1);
   });
   var downX = null;
-  addEventListener('pointerdown', function (e) { downX = e.pointerType === 'touch' && !stage.hidden ? e.clientX : null; });
+  addEventListener('pointerdown', function (e) { downX = e.pointerType === 'touch' && !stage.hidden && showing ? e.clientX : null; });
   addEventListener('pointerup', function (e) {
     if (downX === null) return;
     var d = e.clientX - downX; downX = null;

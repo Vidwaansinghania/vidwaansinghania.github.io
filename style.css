@@ -203,3 +203,12 @@ tr.split > * { color: var(--ice); font-weight: 700; }
 .court span.ruled { color: var(--sky-accent); }
 @media (max-width: 600px) { .court span { font-size: .5625rem; letter-spacing: .04em; } }
 .is-sheet .court { display: none; }
+
+/* ---------- landing: the About hero and Who row, then the showcase ---------- */
+.landing { animation: none; }
+.landing__space { height: 100vh; height: 100dvh; }
+/* the carousel is an overlay on the scene; it appears once the showcase is in view and lets scrolling through */
+.stage { pointer-events: none; transition: opacity .45s ease, visibility .45s; }
+.stage .controls, .stage .progress { pointer-events: auto; }
+body:not(.in-showcase) .stage { opacity: 0; visibility: hidden; }
+.on-landing:not(.in-showcase) .top { background: linear-gradient(to bottom, #060708 0, rgba(6,7,8,.94) 62%, transparent); padding-bottom: 40px; }
