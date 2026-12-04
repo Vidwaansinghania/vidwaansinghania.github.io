@@ -12,7 +12,7 @@ The personal website of Vidwaan Singhania, a BCom student at UVic Gustavson work
 |---|---|
 | Work | Four projects, each a sculpture made of particles that melts into the next. Ten-agent research is a courtroom: evidence, a bull and a bear, and a judge who settles the rating. Equity research is a bull and a bear among the logos of the 33 companies covered. Then the I to E consulting method and fourteen open-source AI skills. Each opens a page with sample reports, a table and links |
 | About | Background, skills, experience, leadership and case competitions |
-| Equity research | A separate page with every public report as a PDF, a rating filter and a table of the companies both methods cover. It keeps its original design |
+| Equity research | A separate page with every public report as a PDF, a rating filter and a table of the companies both methods cover |
 
 ## How it's built
 
@@ -34,13 +34,14 @@ style.css           type, layout and colours
 assets/             photos, report covers, favicon and share image
 assets/logos/       company logos
 assets/fonts/       JetBrains Mono, Source Sans 3 and Source Serif 4, with their licences
-assets/img/         images for the equity research page and the older pages
+assets/img/         report cover images for the equity research page, and images from the older design
 papers/             white paper and sample reports (PDF)
 papers/equity-research/   the Method 1 and multi agent reports (PDF)
-equity-research.html, assets/style.css, assets/main.js, assets/equity.js
-                    the equity research page, with its own styles
-about.html, experience.html, 404.html
-                    redirects and the not-found page
+equity-research.html the equity research page, built from the list of reports by a script
+assets/er.css        its styles
+assets/equity.js     its rating filter
+about.html, experience.html, 404.html, assets/style.css, assets/main.js
+                    redirects and the not-found page, from the older design
 ```
 
 ## Run it locally
@@ -53,7 +54,7 @@ Then open http://localhost:8000. Opening `index.html` straight from disk won't w
 
 ## Credits and licence
 
-Source Serif 4, Source Sans 3 and JetBrains Mono are under the SIL Open Font License; the licence texts are in `assets/fonts/`.
+Source Serif 4 (older pages only), Source Sans 3 and JetBrains Mono are under the SIL Open Font License; the licence texts are in `assets/fonts/`.
 
 Company logos are trademarks of their owners. They appear only to identify the companies covered by my research, with no affiliation or endorsement. They come from Wikipedia, Wikimedia Commons and the companies' own sites.
 

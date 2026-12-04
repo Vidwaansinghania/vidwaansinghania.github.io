@@ -198,7 +198,9 @@
       '.cloud{position:fixed;inset:0;pointer-events:none;visibility:hidden;overflow:hidden}.cloud.is-on{visibility:visible}' +
       /* the links are invisible hit areas; the particles are what you see */
       '.cloud a{position:absolute;left:0;top:0;display:block;pointer-events:auto}' +
-      '.cloud__note{position:absolute;right:var(--pad);bottom:calc(var(--pad) + 112px);max-width:40ch;text-align:right;font-size:.625rem;letter-spacing:.04em;color:var(--paper);opacity:.6}' +
+      '.cloud__note{position:absolute;right:var(--pad);bottom:calc(var(--pad) + 112px);max-width:40ch;text-align:right;font-size:.625rem;letter-spacing:.04em;color:var(--paper)}' +
+      '.cloud__hint{display:block;margin-bottom:4px;white-space:nowrap;color:var(--sky-accent);font-size:.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}' +
+      '.cloud__credit{display:block;opacity:.6}' +
       '@media (max-width:760px) and (min-width:601px){.cloud__note{bottom:calc(var(--pad) + 124px)}}' +
       '@media (max-width:600px){.cloud__note{left:0;right:0;bottom:calc(var(--pad) + 270px);max-width:none;text-align:center;padding:0 var(--pad)}}';
     document.head.appendChild(st);
@@ -206,8 +208,12 @@
     fx.parentNode.insertBefore(backCv, fx);
     stage.parentNode.insertBefore(frontCv, stage);
     stage.parentNode.insertBefore(front, stage);
-    var note = document.createElement('p');
-    note.className = 'cloud__note'; note.textContent = 'Companies I have researched. No affiliation or endorsement.';
+    /* a hint that the logos are links; it names the report while one is hovered or focused */
+    var note = document.createElement('p'), hint = document.createElement('span'), credit = document.createElement('span');
+    var hintText = (matchMedia('(hover: none)').matches ? 'Tap' : 'Click') + ' any logo to open its report \u2192';
+    note.className = 'cloud__note'; hint.className = 'cloud__hint'; credit.className = 'cloud__credit';
+    hint.textContent = hintText; credit.textContent = 'Companies I have researched. No affiliation or endorsement.';
+    note.appendChild(hint); note.appendChild(credit);
     front.appendChild(note);
     var layers = [layer(backCv), layer(frontCv)];
 
@@ -219,7 +225,7 @@
       var c = COVERED[i], a = document.createElement('a');
       a.href = LIVE + c[2] + '-method-1.pdf'; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Open the ' + c[0] + ' report';
       a.setAttribute('aria-label', c[0] + ' report'); front.appendChild(a);
-      var set = function (v) { return function () { held = v; }; };
+      var set = function (v) { return function () { held = v; hint.textContent = v >= 0 ? 'Open the ' + links[v].name + ' report \u2192' : hintText; }; };
       a.addEventListener('pointerenter', set(n)); a.addEventListener('pointerleave', set(-1));
       a.addEventListener('focus', set(n)); a.addEventListener('blur', set(-1));
       return { a: a, name: c[0], key: c[2], size: c[1], thread: n % 4, slot: Math.floor(n / 4), of: n % 4 === 0 ? 9 : 8, fade: 1, hot: 0, count: 0, bw: 90, bh: 30 };
