@@ -165,9 +165,7 @@ tr.split > * { color: var(--ice); font-weight: 700; }
   .tags { margin-top: 8px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
+
 
 /* on scrolling pages the header sits on a solid fade */
 .is-sheet .top { background: linear-gradient(to bottom, #060708 0, rgba(6,7,8,.94) 62%, transparent); padding-bottom: 40px; }
@@ -212,3 +210,67 @@ tr.split > * { color: var(--ice); font-weight: 700; }
 .stage .controls, .stage .progress { pointer-events: auto; }
 body:not(.in-showcase) .stage { opacity: 0; visibility: hidden; }
 .on-landing:not(.in-showcase) .top { background: linear-gradient(to bottom, #060708 0, rgba(6,7,8,.94) 62%, transparent); padding-bottom: 40px; }
+
+/* ---------- craft pass from the Apple design skill (2026-12-04) ---------- */
+:root { --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-in: cubic-bezier(.4, 0, 1, 1); }
+
+/* response: a press answers instantly on pointer-down and eases back on release */
+.box, .controls button, .gate__hold, .progress button, .back i { -webkit-tap-highlight-color: transparent; }
+.box, .controls button { transition: transform .3s var(--ease-out), border-color .2s, background-color .2s, color .2s; }
+.box:active, .controls button:active, .gate__hold:active { transform: scale(.97); transition-duration: 90ms; transition-timing-function: ease-out; }
+.back i { transition: transform .3s var(--ease-out); }
+.back:active i { transform: scale(.92); transition-duration: 90ms; }
+.progress button::before { transition: background-color .2s, transform .3s var(--ease-out); transform-origin: center; }
+.progress button:active::before { transform: scaleY(1.8); transition-duration: 90ms; }
+.next:active { opacity: .7; transition: opacity 90ms; }
+
+/* touch screens have no hover, so a tap must not leave the hover look stuck on */
+@media (hover: none) {
+  .box:hover { border-color: var(--line); border-style: dashed; background: rgba(8,9,10,.35); color: inherit; }
+  .controls__view:hover { background: var(--sky-accent); border: 1px solid var(--sky-accent); color: var(--on-accent); }
+  .gate__hold:hover { border-color: var(--line); }
+  .top nav a:hover { color: color-mix(in srgb, var(--paper) 66%, transparent); }
+  .top nav a[aria-current]:hover { color: var(--paper); }
+  .next:hover b { color: inherit; }
+}
+/* the menu words are small, so their touch area is wider than their ink */
+.top nav a { padding: 10px 4px; margin: -10px -4px; }
+
+/* motion: eased out, quicker, and the same path in as out */
+.stage__text { transition: opacity .22s var(--ease-out), transform .22s var(--ease-out); }
+.sheet { animation: rise .42s var(--ease-out) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.sheet.is-leaving { animation: fall .24s var(--ease-in) both; pointer-events: none; }
+@keyframes fall { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(14px); } }
+.landing, .landing.is-leaving { animation: none; }
+
+/* typography: display type tightens as it grows, small caps spread out */
+.stage__title { letter-spacing: -.02em; }
+.sheet h2, .next b { letter-spacing: -.018em; }
+.gate__name { letter-spacing: -.015em; }
+.lead, .row h4 { letter-spacing: -.008em; }
+
+/* material: a blurred, fading edge where scrolling content meets the header, instead of a hard strip */
+.is-sheet .top, .on-landing:not(.in-showcase) .top { background: linear-gradient(to bottom, rgba(6,7,8,.84) 0, rgba(6,7,8,.6) 60%, transparent); }
+.is-sheet .top::before, .on-landing:not(.in-showcase) .top::before { content: ""; position: absolute; inset: 0 0 -16px; z-index: -1; pointer-events: none;
+  -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+
+/* accessibility: reduced motion keeps feedback as short cross-fades, and the other two signals are honoured */
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeout { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-property: opacity, color, background-color, border-color !important; transition-duration: .2s !important; scroll-behavior: auto !important; }
+  .sheet { animation: fadein .2s ease both; }
+  .sheet.is-leaving { animation: fadeout .15s ease both; }
+  .stage__text.is-out { transform: none; }
+  .box:active, .controls button:active, .gate__hold:active, .back:active i { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .is-sheet .top::before, .on-landing:not(.in-showcase) .top::before { display: none; }
+  .is-sheet .top, .on-landing:not(.in-showcase) .top { background: linear-gradient(to bottom, #060708 0, #060708 72%, transparent); }
+}
+@media (prefers-contrast: more) {
+  :root { --line: rgba(233, 231, 227, .75); --grey: #c8cbcd; }
+  .progress button::before { background: rgba(233, 231, 227, .55); }
+}

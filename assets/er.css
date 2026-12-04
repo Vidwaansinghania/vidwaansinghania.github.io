@@ -124,4 +124,55 @@ img { max-width: 100%; }
   .compare th, .compare td { padding: .65rem .5rem; font-size: .75rem; }
   .compare tr.is-split th::after { display: block; width: fit-content; margin: .3rem 0 0; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+
+/* ---------- craft pass from the Apple design skill (2026-12-04) ---------- */
+:root { --ease-out: cubic-bezier(.22, 1, .36, 1); }
+
+/* response: presses answer instantly, and only devices that can hover get hover effects */
+.box, .filters button, .rep__cover { -webkit-tap-highlight-color: transparent; }
+.box, .filters button { transition: transform .3s var(--ease-out), border-color .2s, background-color .2s, color .2s; }
+.box:active, .filters button:active { transform: scale(.97); transition-duration: 90ms; transition-timing-function: ease-out; }
+.rep__cover { transition: transform .35s var(--ease-out), border-color .25s, box-shadow .25s; }
+.rep__cover:active { transform: scale(.985); transition-duration: 90ms; }
+@media (hover: none) {
+  .box:hover { border-color: var(--line); border-style: dashed; background: rgba(8, 9, 10, .35); color: inherit; }
+  .filters button:hover { border-color: var(--line); }
+  .rep__cover:hover { transform: none; border-color: var(--faint); box-shadow: none; }
+  .link:hover, .nav a:hover, .site-footer a:hover { color: inherit; }
+  .link:hover { color: var(--gold); }
+  .nav a:hover { color: var(--grey); }
+  .nav a[aria-current]:hover { color: var(--paper); }
+  .site-footer a:hover { color: var(--grey); }
+}
+/* small menu words get a wider touch area than their ink */
+.nav a { padding: 10px 4px; margin: -10px -4px; }
+.filters button, .rep__cover { touch-action: manipulation; }
+
+/* typography: display type tightens as it grows */
+.er-hero__title { letter-spacing: -.022em; }
+.section-title, .method h2 { letter-spacing: -.018em; }
+
+/* material: a blurred, fading edge where the cards scroll under the header */
+.site-header { background: linear-gradient(to bottom, rgba(6, 7, 8, .84) 0, rgba(6, 7, 8, .6) 60%, transparent); }
+.site-header::before { content: ""; position: absolute; inset: 0 0 -16px; z-index: -1; pointer-events: none;
+  -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+
+/* accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-property: opacity, color, background-color, border-color !important; transition-duration: .2s !important; }
+  .box:active, .filters button:active, .rep__cover:active { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header::before { display: none; }
+  .site-header { background: linear-gradient(to bottom, #060708 0, #060708 72%, transparent); }
+}
+@media (prefers-contrast: more) {
+  :root { --line: rgba(233, 231, 227, .75); --faint: rgba(233, 231, 227, .4); --grey: #c8cbcd; }
+}
+
+/* the hiring button keeps its two lines, as on the home page */
+.box { white-space: nowrap; }
+.nav a { white-space: nowrap; }

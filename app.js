@@ -107,7 +107,7 @@
     clearTimeout(swapTimer);
     if (instant) { fill(p); text.classList.remove('is-out'); return; }
     text.classList.add('is-out');
-    swapTimer = setTimeout(function () { fill(p); text.classList.remove('is-out'); }, 300);
+    swapTimer = setTimeout(function () { fill(p); text.classList.remove('is-out'); }, 170);
   }
 
   function renderProject(i) {
@@ -115,7 +115,7 @@
     var box = $('sheetInner');
     box.className = 'sheet__inner project';
     box.textContent = '';
-    box.append(el('a', { class: 'back', href: '#/work' }, [el('i', { 'aria-hidden': 'true' }, '‹'), 'To index']));
+    box.append(el('a', { class: 'back', href: '#/work' }, [el('i', { 'aria-hidden': 'true' }, '‹'), 'Back to work']));
     box.append(el('h2', {}, p.headline));
     if (p.shot) {
       var frame = el('div', { class: 'shot__frame shot__frame--' + p.shot.cls });
@@ -143,6 +143,15 @@
       box.append(el('table', {}, [el('caption', {}, p.table.caption), el('thead', {}, hr), tb]));
     }
     box.append(el('a', { class: 'next', href: '#/work/' + next.slug }, [el('span', {}, 'Next project'), el('b', {}, next.title)]));
+  }
+
+  /* a sheet leaves the way it arrived: it eases back down before it is hidden */
+  function setShown(el, on) {
+    clearTimeout(el._leave);
+    if (on) { el.classList.remove('is-leaving'); el.hidden = false; return; }
+    if (el.hidden) return;
+    el.classList.add('is-leaving');
+    el._leave = setTimeout(function () { el.hidden = true; el.classList.remove('is-leaving'); }, 240);
   }
 
   /* the scene shows the mountains behind the intro and the current project once the showcase is reached */
@@ -177,8 +186,8 @@
     document.body.classList.toggle('is-sheet', !onLanding);
     document.body.classList.toggle('on-landing', onLanding);
     if (!onLanding) { showing = false; document.body.classList.remove('in-showcase'); }
-    sheet.hidden = found < 0;
-    about.hidden = !isAbout;
+    setShown(sheet, found > -1);
+    setShown(about, isAbout);
     document.querySelectorAll('[data-nav]').forEach(function (a) {
       if (a.dataset.nav === (isAbout ? 'about' : 'work')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
@@ -224,12 +233,18 @@
     if (e.key === 'ArrowRight') show(index + 1);
     if (e.key === 'ArrowLeft') show(index - 1);
   });
-  var downX = null;
-  addEventListener('pointerdown', function (e) { downX = e.pointerType === 'touch' && !stage.hidden && showing ? e.clientX : null; });
+  var swipe = null;
+  addEventListener('pointerdown', function (e) { swipe = e.pointerType === 'touch' && !stage.hidden && showing ? { x: e.clientX, y: e.clientY, t: performance.now() } : null; });
+  addEventListener('pointercancel', function () { swipe = null; });
   addEventListener('pointerup', function (e) {
-    if (downX === null) return;
-    var d = e.clientX - downX; downX = null;
-    if (Math.abs(d) > 60) show(index + (d < 0 ? 1 : -1));
+    if (!swipe) return;
+    var dx = e.clientX - swipe.x, dy = e.clientY - swipe.y, dt = Math.max(16, performance.now() - swipe.t);
+    swipe = null;
+    /* a vertical scroll with a little drift is not a swipe, and neither is a tap */
+    if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    /* where the flick was heading: its speed carried forward the way scrolling coasts */
+    var heading = dx + (dx / dt) * 1000 * .499;
+    if (Math.abs(dx) > 60 || Math.abs(heading) > 180) show(index + (dx < 0 ? 1 : -1));
   });
 
   /* ---------- the intro gate ---------- */
