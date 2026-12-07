@@ -23,9 +23,9 @@
       headline: 'Ten agents argue over one valuation before anything gets a rating.',
       text: [
         'From June to October 2026 I wrote equity research on my own, then built a version of the same process run by ten Claude agents. Four gather evidence, one values the company, a bull and a bear attack that value with numbers, a judge makes the call, a risk agent checks it against my portfolio and a writer produces the report.',
-        'I ran both on six companies and they agreed on five. The agents were more useful as auditors than as a second opinion: they caught a beta taken from the wrong company and a currency cost that made one of my buy instructions lose money. A run cost $71 to $88 in API fees.'
+        'I ran both on seven companies and they agreed on five. The agents were more useful as auditors than as a second opinion: they caught a beta taken from the wrong company and a currency cost that made one of my buy instructions lose money. A run cost $71 to $88 in API fees.'
       ],
-      table: [['Microsoft', 'Hold', 'Hold'], ['Coca-Cola', 'Hold', 'Hold'], ['Visa', 'Hold', 'Hold'], ['Moog', 'Hold', 'Hold'], ['Caterpillar', 'Hold', 'Hold'], ['Alphabet', 'Hold, $340', 'Sell, $268.81']],
+      table: [['Microsoft', 'Hold', 'Hold'], ['Coca-Cola', 'Hold', 'Hold'], ['Visa', 'Hold', 'Hold'], ['Moog', 'Hold', 'Hold'], ['Caterpillar', 'Hold', 'Hold'], ['Alphabet', 'Hold, $340', 'Sell, $268.81'], ['NVIDIA', 'Buy, $199', 'Hold, $158.66']],
       links: [['Read the white paper', 'papers/multi-agent-whitepaper.pdf'], ['Code', 'https://github.com/Vidwaansinghania/Multi-Agent-Equity-Research']]
     },
     {
@@ -393,8 +393,8 @@
   PROJECTS.forEach(function (p) {
     var kids = [h('h3', { class: 'h3', text: p.title }), h('p', { class: 'row__line', text: p.line })];
     if (p.table) kids.push(h('div', { class: 'pairs' }, [
-      h('span', {}, ['Agreed with me on ', h('b', { text: '5 of 6' })]),
-      h('span', {}, ['Alphabet, as first issued: mine ', h('b', { class: 'hold', text: 'Hold, $340' }), ', agents ', h('b', { class: 'sell', text: 'Sell, $268.81' })])
+      h('span', {}, ['Agreed with me on ', h('b', { text: '5 of 7' })]),
+      h('span', {}, ['Split on ', h('b', { text: 'Alphabet' }), ' and ', h('b', { text: 'NVIDIA' })])
     ]));
     kids.push(h('span', { class: 'round', 'aria-hidden': 'true', text: '↗' }));
     var row = h('button', { class: 'row', type: 'button', 'data-shape': p.shape, 'aria-haspopup': 'dialog' }, kids);
@@ -410,9 +410,10 @@
     var body = h('div', { class: 'psheet__body' });
     p.text.forEach(function (t) { body.append(h('p', { text: t })); });
     if (p.table) {
-      var t = h('table', {}, [h('caption', { text: 'Same six stocks, two methods. Ratings as first issued.' }),
+      var t = h('table', {}, [h('caption', { text: 'Same seven stocks, two methods. Ratings as first issued.' }),
         h('tr', {}, [h('th', { text: 'Company' }), h('th', { text: 'Mine' }), h('th', { text: 'Agents' })])]);
-      p.table.forEach(function (r, i) { t.append(h('tr', i === 5 ? { class: 'split' } : {}, r.map(function (c) { return h('td', { text: c }); }))); });
+      /* a row is a split when the two ratings differ */
+      p.table.forEach(function (r) { t.append(h('tr', r[1].split(',')[0] !== r[2].split(',')[0] ? { class: 'split' } : {}, r.map(function (c) { return h('td', { text: c }); }))); });
       body.append(t);
     }
     var act = h('p', { class: 'psheet__act' });
