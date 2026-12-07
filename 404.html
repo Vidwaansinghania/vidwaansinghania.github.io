@@ -5,19 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Vidwaan Singhania</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css">
-<script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<meta name="theme-color" content="#050607">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Sans"; src: url("/assets/fonts/source-sans-3.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: #050607; color: #f2eee5; }
+  body { min-height: 100vh; display: grid; place-items: center; padding: 24px; font: 400 1.0625rem/1.55 "Sans", system-ui, sans-serif;
+    background: radial-gradient(70% 45% at 50% 76%, rgba(217,192,143,.10), transparent 70%), linear-gradient(to bottom, transparent 75.8%, rgba(217,192,143,.35) 76%, transparent 76.3%); }
+  main { max-width: 36rem; text-align: center; }
+  h1 { font-weight: 650; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.04; letter-spacing: -.03em; }
+  p { margin-top: 14px; color: rgba(242,238,229,.66); }
+  a { display: inline-flex; align-items: center; min-height: 46px; margin-top: 26px; padding: 0 22px; border-radius: 999px; background: #d9c08f; color: #130e04; font-weight: 600; text-decoration: none; transition: transform .12s; }
+  a:active { transform: scale(.96); }
+  a:focus-visible { outline: 2px solid #d9c08f; outline-offset: 3px; }
+</style>
 </head>
 <body>
-<main class="intro tone-hero" style="min-height:100vh">
-  <div class="wrap">
-    <div class="intro__text" style="padding-bottom:4rem">
-      <h1 class="intro__name">That page isn't here.</h1>
-      <p class="intro__body">The link is probably out of date. Everything is on the home page now.</p>
-      <p class="intro__links"><a href="/">Go to the home page</a></p>
-    </div>
-  </div>
+<main>
+  <h1>That page isn't here.</h1>
+  <p>The link is probably out of date. My research, projects and background are all on the home page.</p>
+  <a href="/">Go to the home page</a>
 </main>
 </body>
 </html>

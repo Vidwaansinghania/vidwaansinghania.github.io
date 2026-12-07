@@ -2,7 +2,9 @@
 window.Scene = (function () {
   'use strict';
   var bg = document.getElementById('bg'), fx = document.getElementById('fx');
-  var opts = { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'high-performance' };
+  var opts = { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'high-performance',
+    /* ?shot keeps the last frame so a headless browser can capture it for the share image */
+    preserveDrawingBuffer: /[?&]shot\b/.test(location.search) };
   var bgl = bg.getContext('webgl', { antialias: false, preserveDrawingBuffer: true });
   var gl = fx.getContext('webgl', opts);
   if (!bgl || !gl) { document.body.classList.add('no-gl'); return null; }

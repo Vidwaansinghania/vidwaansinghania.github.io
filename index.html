@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vidwaan Singhania</title>
 <meta name="description" content="BCom student at UVic Gustavson. Equity research, a ten-agent AI pipeline built to check it, and consulting work on process, reporting and operating models.">
-<meta name="theme-color" content="#08090a">
+<meta name="theme-color" content="#050607">
 <link rel="canonical" href="https://vidwaansinghania.github.io/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -14,136 +14,153 @@
 <meta property="og:url" content="https://vidwaansinghania.github.io/">
 <meta property="og:image" content="https://vidwaansinghania.github.io/assets/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="is-gated">
-
+<body>
+<a class="skip" href="#main">Skip to content</a>
 <canvas id="bg" aria-hidden="true"></canvas>
-<canvas id="fx" aria-hidden="true"></canvas>
-<div class="shade" aria-hidden="true"></div>
+<div class="stage" id="stage"><canvas id="fx" aria-hidden="true"></canvas></div>
+<div class="veil" aria-hidden="true"></div>
 
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Enter the site">
-  <div class="gate__grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <p class="gate__name">Vidwaan Singhania</p>
-  <button class="gate__hold" id="hold" type="button">Hold to enter</button>
-  <p class="gate__hint">or hold space</p>
-  <div class="gate__bar" aria-hidden="true"><i id="holdbar"></i></div>
-  <button class="gate__skip" id="skip" type="button">Skip intro</button>
-  <p class="gate__pct" aria-hidden="true"><span id="pct">0</span>%</p>
+<header class="bar">
+  <a class="bar__name" href="#top">Vidwaan Singhania</a>
+  <nav aria-label="Main">
+    <a href="#research" data-nav="research">Research</a>
+    <a href="#projects" data-nav="projects">Projects</a>
+    <a href="#about" data-nav="about">About</a>
+  </nav>
+  <a class="btn" href="https://www.linkedin.com/in/vidwaansinghania/" rel="me noopener" target="_blank">Message me on LinkedIn</a>
+</header>
+
+<main id="main">
+  <section class="research" id="research" aria-label="Equity research">
+    <span id="top"></span>
+    <div class="intro">
+      <p class="intro__status">Looking for a finance or consulting co-op from January 2027</p>
+      <h1 class="h1">I take systems apart to understand them, then rebuild them with AI doing the work and human judgement checking it.</h1>
+      <p class="lede">Below are forty of my equity research reports on thirty-three companies. Each has a DCF, three scenarios and a twelve-month target. Drag the shelf, or open any cover.</p>
+    </div>
+
+    <div class="tools">
+      <div class="chips" role="group" aria-label="Show reports">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All <small>40</small></button>
+        <button class="chip chip--buy" type="button" data-f="buy" aria-pressed="false"><i></i>Buy <small>13</small></button>
+        <button class="chip chip--hold" type="button" data-f="hold" aria-pressed="false"><i></i>Hold <small>19</small></button>
+        <button class="chip chip--sell" type="button" data-f="sell" aria-pressed="false"><i></i>Sell <small>8</small></button>
+        <button class="chip" type="button" data-f="agents" aria-pressed="false">Run by the agents <small>7</small></button>
+      </div>
+      <label class="find">
+        <span class="sr">Find a company</span>
+        <input id="find" type="search" placeholder="Find a company" autocomplete="off" spellcheck="false" enterkeyhint="go">
+        <kbd aria-hidden="true">/</kbd>
+        <span class="find__none" id="findNone" hidden>No report on that one yet</span>
+      </label>
+    </div>
+
+    <div class="shelf" id="shelf" tabindex="0" role="listbox" aria-label="Reports. Arrow keys move, Enter opens." aria-roledescription="shelf">
+      <div class="shelf__track" id="track"></div>
+    </div>
+
+    <div class="under">
+      <div class="caption" aria-live="polite">
+        <span class="caption__name" id="capName"></span>
+        <span class="tag" id="capTag"></span>
+        <span class="caption__meta" id="capMeta"></span>
+        <a class="caption__open" id="capOpen" href="#">Open &#8594;</a>
+      </div>
+      <div class="scrub" id="scrub" role="slider" tabindex="-1" aria-label="Position on the shelf" aria-valuemin="1"></div>
+      <p class="credit" id="credit" hidden>The logo behind belongs to the company named. No affiliation or endorsement.</p>
+    </div>
+  </section>
+
+  <section class="projects" id="projects" aria-labelledby="projectsTitle">
+    <div class="projects__inner">
+      <h2 class="h2" id="projectsTitle">The research led to three more projects.</h2>
+      <div id="rows"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-label="About">
+    <div class="panel">
+      <div class="who">
+        <img src="assets/vidwaan.jpg" alt="Vidwaan Singhania in a dark suit and red tie, arms crossed, in front of concrete stairs" width="900" height="1551" loading="lazy">
+        <div>
+          <p class="lede">I'm Vidwaan, a BCom student at UVic's Gustavson School of Business, class of 2027, on exchange at SKEMA Business School in Lille until December.</p>
+          <p>I'm from Bangalore and study in Victoria. Away from work I shoot landscapes (<a href="https://500px.com/p/vidwaansinghania" rel="me noopener" target="_blank">500px</a>), play table tennis and follow F1.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Skills</h3>
+        <div class="cols">
+          <div><h4>Finance</h4><ul><li>DCF and reverse DCF</li><li>Scenario-weighted targets</li><li>Monte Carlo simulation</li><li>Capital deployment models</li><li>Research writing</li></ul></div>
+          <div><h4>Consulting</h4><ul><li>Process mapping</li><li>Reporting dashboards</li><li>Operating model design</li><li>Client pitches</li><li>Tool evaluation</li></ul></div>
+          <div><h4>Technology</h4><ul><li>Multi-agent systems</li><li>Python</li><li>Financial data: EDGAR, LSEG, Alpha Vantage, FRED</li><li>Excel modelling</li><li>AI skill design</li></ul></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Experience</h3>
+        <ol class="cv">
+          <li><span>2026</span><div><b>Summer Intern</b><small>Xenex Consulting, Victoria</small></div><p>Built a reporting dashboard with internal, client and coach views; set up Google Workspace; compared CRM and outreach tools.</p></li>
+          <li><span>2025&ndash;26</span><div><b>Residence Advisor</b><small>University of Victoria</small></div><p>Live-in first point of contact for a floor of students, from roommate conflicts to after-hours emergencies.</p></li>
+          <li><span>2025</span><div><b>Business Advisory Intern</b><small>SAMH Consulting</small></div><p>Mapped the order-to-delivery process; the changes cut costs by about 8.5%. Segmented revenue cohorts and automated repetitive steps.</p></li>
+          <li><span>2024&ndash;25</span><div><b>Independent Consultant</b><small>Points for School, Victoria</small></div><p>After placing 2nd in the Canadian Marketing League case, pitched the CEO a Big Five bank partnership.</p></li>
+          <li><span>2023</span><div><b>Associate Researcher</b><small>Cnflnc Counsel</small></div><p>Branding and go-to-market research, and client presentations with execution roadmaps.</p></li>
+          <li><span>2023</span><div><b>Digital Operations &amp; Analytics Intern</b><small>News Bulb</small></div><p>Ran B2B lead generation across Indiamart, Google and Justdial and built reporting automations.</p></li>
+          <li><span>2022</span><div><b>Financial Literacy Content Strategist</b><small>Teen Talks Money, India</small></div><p>Wrote investing and personal finance content for teenagers.</p></li>
+        </ol>
+      </div>
+
+      <div class="block">
+        <h3>Led and competed</h3>
+        <div class="cols">
+          <div><h4>Founded and led</h4><ul>
+            <li>Co-chair, Greater Victoria Business Banquet, 2025 and 2026. About 150 guests, then 200; I owned the budget, venue and vendors.</li>
+            <li>Co-founder and past president, UVic Entrepreneurship Club. Ran Gustavson's first pre-core case competition in March 2024.</li>
+            <li>Founder, a freeze-dried food business in Bangalore, 2024.</li>
+            <li>Founder and past president, Interact E-Club of Rotary Bangalore Green City, 2021&ndash;2023.</li>
+          </ul></div>
+          <div><h4>Case competitions</h4><ul>
+            <li>Canadian Marketing League, 2nd of 20+ universities</li>
+            <li>JDC West, 2024 and 2025</li>
+            <li>Copenhagen Business School, 2024 and 2025</li>
+            <li>CFA Institute Research Challenge, 2025</li>
+            <li>McGill International Portfolio Challenge</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="end">
+        <h2 class="h3">Hiring for finance or consulting?</h2>
+        <div class="end__links">
+          <a class="btn" href="https://www.linkedin.com/in/vidwaansinghania/" rel="me noopener" target="_blank">Message me on LinkedIn</a>
+          <a class="btn btn--ghost" href="https://github.com/Vidwaansinghania" rel="me noopener" target="_blank">GitHub</a>
+          <a class="btn btn--ghost" href="https://500px.com/p/vidwaansinghania" rel="me noopener" target="_blank">500px</a>
+          <a class="btn btn--ghost" href="https://www.instagram.com/vidwaansinghania/" rel="me noopener" target="_blank">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></div>
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Report">
+  <div class="reader__bar"><b id="readerTitle"></b><a class="btn btn--ghost" id="readerOut" href="#" target="_blank" rel="noopener">Open in a new tab &#8599;</a><button class="round" type="button" id="readerClose" aria-label="Close the report">&#10005;</button></div>
+  <iframe id="readerFrame" title="Report PDF" loading="lazy"></iframe>
 </div>
 
-<div id="app">
-  <header class="top">
-    <nav aria-label="Main">
-      <a class="top__name" href="#/">Vidwaan Singhania</a>
-      <a href="#/work" data-nav="work">Work</a>
-      <a href="#/about" data-nav="about">About</a>
-    </nav>
-    <a class="box top__contact" href="https://www.linkedin.com/in/vidwaansinghania/" rel="me noopener" target="_blank"><span>Hiring in consulting or finance?</span> <span>Message me on LinkedIn &#8594;</span></a>
-  </header>
+<noscript><p class="noscript">This site needs JavaScript for the shelf. The reports are listed on <a href="equity-research.html">the equity research page</a>, and I'm on <a href="https://www.linkedin.com/in/vidwaansinghania/">LinkedIn</a>.</p></noscript>
 
-  <main>
-    <article class="sheet sheet--about landing" id="landing" aria-label="Home">
-      <div class="sheet__inner landing__inner">
-        <div class="hero">
-          <p class="hero__status">Looking for a finance or consulting co-op from January 2027</p>
-          <h2>I take systems apart to understand them, then rebuild them with AI doing the work and human judgement checking it.</h2>
-          <p class="hero__down">Scroll down &#8595;</p>
-        </div>
-
-        <div class="row row--who">
-          <h3>Who</h3>
-          <div>
-            <p class="lead">I'm Vidwaan, a BCom student at UVic's Gustavson School of Business, class of 2027, on exchange at SKEMA Business School in Lille until December.</p>
-            <p>I'm from Bangalore and study in Victoria. Away from work I shoot landscapes (<a href="https://500px.com/p/vidwaansinghania" rel="me noopener" target="_blank">500px</a>), play table tennis and follow F1.</p>
-          </div>
-          <img src="assets/vidwaan.jpg" alt="Vidwaan Singhania in a dark suit and red tie, arms crossed, in front of concrete stairs" width="900" height="1551" loading="lazy">
-        </div>
-      </div>
-      <div class="landing__space" id="landingSpace" aria-hidden="true"></div>
-    </article>
-
-    <section class="stage" id="stage" aria-roledescription="carousel" aria-label="Selected work">
-      <div class="stage__text" aria-live="polite">
-        <h1 class="stage__title" id="title"></h1>
-        <p class="stage__line" id="line"></p>
-        <p class="tags"><span id="tag1"></span><span id="tag2"></span></p>
-      </div>
-      <div class="controls">
-        <button class="box" id="prev" type="button" aria-label="Previous project">&#8249;</button>
-        <a class="box controls__view" id="view" href="#/work/multi-agent">View project &#8594;</a>
-        <button class="box" id="next" type="button" aria-label="Next project">&#8250;</button>
-      </div>
-      <div class="progress" id="progress"></div>
-    </section>
-
-    <article class="sheet" id="sheet" hidden tabindex="-1">
-      <div class="sheet__inner" id="sheetInner"></div>
-    </article>
-
-    <article class="sheet sheet--about" id="about" hidden tabindex="-1">
-      <div class="sheet__inner">
-        <div class="row">
-          <h3>Skills</h3>
-          <div class="cols">
-            <div><h4>Finance</h4><ul><li>DCF and reverse DCF</li><li>Scenario-weighted targets</li><li>Monte Carlo simulation</li><li>Capital deployment models</li><li>Research writing</li></ul></div>
-            <div><h4>Consulting</h4><ul><li>Process mapping</li><li>Reporting dashboards</li><li>Operating model design</li><li>Client pitches</li><li>Tool evaluation</li></ul></div>
-            <div><h4>Technology</h4><ul><li>Multi-agent systems</li><li>Python</li><li>Financial data: EDGAR, LSEG, Alpha Vantage, FRED</li><li>Excel modelling</li><li>AI skill design</li></ul></div>
-          </div>
-        </div>
-
-        <div class="row">
-          <h3>Experience</h3>
-          <ol class="cv">
-            <li><span>2026</span><b>Summer Intern<small>Xenex Consulting, Victoria</small></b><p>Built a reporting dashboard with internal, client and coach views; set up Google Workspace; compared CRM and outreach tools.</p></li>
-            <li><span>2025&ndash;26</span><b>Residence Advisor<small>University of Victoria</small></b><p>Live-in first point of contact for a floor of students, from roommate conflicts to after-hours emergencies.</p></li>
-            <li><span>2025</span><b>Business Advisory Intern<small>SAMH Consulting</small></b><p>Mapped the order-to-delivery process; the changes cut costs by about 8.5%. Segmented revenue cohorts and automated repetitive steps.</p></li>
-            <li><span>2024&ndash;25</span><b>Independent Consultant<small>Points for School, Victoria</small></b><p>After placing 2nd in the Canadian Marketing League case, pitched the CEO a Big Five bank partnership.</p></li>
-            <li><span>2023</span><b>Associate Researcher<small>Cnflnc Counsel</small></b><p>Branding and go-to-market research, and client presentations with execution roadmaps.</p></li>
-            <li><span>2023</span><b>Digital Operations &amp; Analytics Intern<small>News Bulb</small></b><p>Ran B2B lead generation across Indiamart, Google and Justdial and built reporting automations.</p></li>
-            <li><span>2022</span><b>Financial Literacy Content Strategist<small>Teen Talks Money, India</small></b><p>Wrote investing and personal finance content for teenagers.</p></li>
-          </ol>
-        </div>
-
-        <div class="row">
-          <h3>Led and competed</h3>
-          <div class="cols cols--two">
-            <div><h4>Founded and led</h4><ul>
-              <li>Co-chair, Greater Victoria Business Banquet, 2025 and 2026. About 150 guests, then 200; I owned the budget, venue and vendors.</li>
-              <li>Co-founder and past president, UVic Entrepreneurship Club. Ran Gustavson's first pre-core case competition in March 2024.</li>
-              <li>Founder, a freeze-dried food business in Bangalore, 2024.</li>
-              <li>Founder and past president, Interact E-Club of Rotary Bangalore Green City, 2021&ndash;2023.</li>
-            </ul></div>
-            <div><h4>Case competitions</h4><ul>
-              <li>Canadian Marketing League, 2nd of 20+ universities</li>
-              <li>JDC West, 2024 and 2025</li>
-              <li>Copenhagen Business School, 2024 and 2025</li>
-              <li>CFA Institute Research Challenge, 2025</li>
-              <li>McGill International Portfolio Challenge</li>
-            </ul></div>
-          </div>
-        </div>
-
-        <div class="end">
-          <h2>Hiring for finance or consulting?</h2>
-          <a class="box" href="https://www.linkedin.com/in/vidwaansinghania/" rel="me noopener" target="_blank">Message me on LinkedIn &#8594;</a>
-          <p class="end__links">
-            <a href="https://github.com/Vidwaansinghania" rel="me noopener" target="_blank">GitHub</a>
-            <a href="https://500px.com/p/vidwaansinghania" rel="me noopener" target="_blank">500px</a>
-            <a href="https://www.instagram.com/vidwaansinghania/" rel="me noopener" target="_blank">Instagram</a>
-          </p>
-        </div>
-      </div>
-    </article>
-  </main>
-</div>
-
-<noscript><p class="noscript">This site needs JavaScript. My work is also on <a href="https://github.com/Vidwaansinghania">GitHub</a> and <a href="https://www.linkedin.com/in/vidwaansinghania/">LinkedIn</a>.</p></noscript>
-
+<script src="reports.js"></script>
+<script src="motion.js"></script>
 <script src="beasts.js"></script>
 <script src="shapes.js"></script>
+<script src="logos.js"></script>
 <script src="court.js"></script>
+<script>/* the courtroom's labels start hidden; they appear only with the courtroom */ if (window.Court) Court.show(false);</script>
 <script src="scene.js"></script>
 <script src="app.js"></script>
 </body>
