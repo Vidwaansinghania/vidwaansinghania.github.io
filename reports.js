@@ -113,6 +113,20 @@ window.REPORTS = [
 "img": "assets/img/er/blue-moon-metals-method-1.jpg"
 },
 {
+"slug": "bridgeline-digital-method-1",
+"company": "bridgeline-digital",
+"logo": "",
+"name": "Bridgeline Digital, Inc.",
+"id": "NASDAQ: BLIN",
+"rating": "buy",
+"target": "US$0.81",
+"method": "mine",
+"pages": "21",
+"date": "Dec 10, 2026",
+"pdf": "papers/equity-research/bridgeline-digital-method-1.pdf",
+"img": "assets/img/er/bridgeline-digital-method-1.jpg"
+},
+{
 "slug": "caterpillar-method-1",
 "company": "caterpillar",
 "logo": "caterpillar",
@@ -225,6 +239,20 @@ window.REPORTS = [
 "img": "assets/img/er/iren-method-1.jpg"
 },
 {
+"slug": "lucid-method-1",
+"company": "lucid",
+"logo": "",
+"name": "Lucid Group, Inc.",
+"id": "NASDAQ: LCID",
+"rating": "sell",
+"target": "US$1.65",
+"method": "mine",
+"pages": "22",
+"date": "Dec 1, 2026",
+"pdf": "papers/equity-research/lucid-method-1.pdf",
+"img": "assets/img/er/lucid-method-1.jpg"
+},
+{
 "slug": "meta-platforms-method-1",
 "company": "meta-platforms",
 "logo": "meta-platforms",
@@ -245,10 +273,10 @@ window.REPORTS = [
 "name": "Microsoft Corporation",
 "id": "NASDAQ: MSFT",
 "rating": "hold",
-"target": "US$520",
+"target": "US$510",
 "method": "mine",
-"pages": "32",
-"date": "Nov 4, 2026",
+"pages": "33",
+"date": "Nov 30, 2026",
 "pdf": "papers/equity-research/microsoft-method-1.pdf",
 "img": "assets/img/er/microsoft-method-1.jpg"
 },
@@ -259,10 +287,10 @@ window.REPORTS = [
 "name": "Mogotes Metals Inc.",
 "id": "TSXV: MOG",
 "rating": "buy",
-"target": "C$1.05",
+"target": "C$0.65",
 "method": "mine",
-"pages": "25",
-"date": "Nov 4, 2026",
+"pages": "26",
+"date": "Dec 8, 2026",
 "pdf": "papers/equity-research/mogotes-metals-method-1.pdf",
 "img": "assets/img/er/mogotes-metals-method-1.jpg"
 },
@@ -379,6 +407,20 @@ window.REPORTS = [
 "img": "assets/img/er/rockwool-method-1.jpg"
 },
 {
+"slug": "sandisk-method-1",
+"company": "sandisk",
+"logo": "",
+"name": "Sandisk Corporation",
+"id": "NASDAQ: SNDK",
+"rating": "buy",
+"target": "US$113",
+"method": "mine",
+"pages": "21",
+"date": "Dec 9, 2026",
+"pdf": "papers/equity-research/sandisk-method-1.pdf",
+"img": "assets/img/er/sandisk-method-1.jpg"
+},
+{
 "slug": "servicenow-method-1",
 "company": "servicenow",
 "logo": "servicenow",
@@ -463,6 +505,20 @@ window.REPORTS = [
 "img": "assets/img/er/webull-method-1.jpg"
 },
 {
+"slug": "amd-multi-agent",
+"company": "amd",
+"logo": "",
+"name": "Advanced Micro Devices, Inc.",
+"id": "NASDAQ: AMD",
+"rating": "hold",
+"target": "US$431.06",
+"method": "agents",
+"pages": "25",
+"date": "",
+"pdf": "papers/equity-research/amd-multi-agent.pdf",
+"img": "assets/img/er/amd-multi-agent.jpg"
+},
+{
 "slug": "alphabet-multi-agent",
 "company": "alphabet",
 "logo": "alphabet",
@@ -503,6 +559,20 @@ window.REPORTS = [
 "date": "",
 "pdf": "papers/equity-research/coca-cola-multi-agent.pdf",
 "img": "assets/img/er/coca-cola-multi-agent.jpg"
+},
+{
+"slug": "meta-platforms-multi-agent",
+"company": "meta-platforms",
+"logo": "meta-platforms",
+"name": "Meta Platforms, Inc.",
+"id": "NASDAQ: META",
+"rating": "hold",
+"target": "US$566.35",
+"method": "agents",
+"pages": "18",
+"date": "",
+"pdf": "papers/equity-research/meta-platforms-multi-agent.pdf",
+"img": "assets/img/er/meta-platforms-multi-agent.jpg"
 },
 {
 "slug": "microsoft-multi-agent",

@@ -53,7 +53,7 @@
     }, 67);
     MOTION.stages = { sway: .42 };
 
-    /* skills: a briefcase, with fourteen tools lifting out of it */
+    /* skills: a briefcase, with tools lifting out of it */
     SHAPES.skills = T.build(function (r) {
       var u = r(), o, p, n;
       if (u < .34) { o = T.boxPoint(r, 1.18, .56, .30, .66); p = [o[0][0], o[0][1] + 1.98, o[0][2]]; n = o[1]; }

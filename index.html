@@ -39,16 +39,16 @@
     <div class="intro">
       <p class="intro__status">Looking for a finance or consulting co-op from January 2027</p>
       <h1 class="h1">I take systems apart to understand them, then rebuild them with AI doing the work and human judgement checking it.</h1>
-      <p class="lede">Below are forty of my equity research reports on thirty-three companies. Each has a DCF, three scenarios and a twelve-month target. Drag the shelf, or open any cover.</p>
+      <p class="lede">Below are forty-five of my equity research reports on thirty-seven companies. Each has a DCF, three scenarios and a twelve-month target. Drag the shelf, or open any cover. My <a href="#projects">other projects</a> are further down.</p>
     </div>
 
     <div class="tools">
       <div class="chips" role="group" aria-label="Show reports">
-        <button class="chip" type="button" data-f="all" aria-pressed="true">All <small>40</small></button>
-        <button class="chip chip--buy" type="button" data-f="buy" aria-pressed="false"><i></i>Buy <small>13</small></button>
-        <button class="chip chip--hold" type="button" data-f="hold" aria-pressed="false"><i></i>Hold <small>19</small></button>
-        <button class="chip chip--sell" type="button" data-f="sell" aria-pressed="false"><i></i>Sell <small>8</small></button>
-        <button class="chip" type="button" data-f="agents" aria-pressed="false">Run by the agents <small>7</small></button>
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All <small>45</small></button>
+        <button class="chip chip--buy" type="button" data-f="buy" aria-pressed="false"><i></i>Buy <small>15</small></button>
+        <button class="chip chip--hold" type="button" data-f="hold" aria-pressed="false"><i></i>Hold <small>21</small></button>
+        <button class="chip chip--sell" type="button" data-f="sell" aria-pressed="false"><i></i>Sell <small>9</small></button>
+        <button class="chip" type="button" data-f="agents" aria-pressed="false">Run by the agents <small>9</small></button>
       </div>
       <label class="find">
         <span class="sr">Find a company</span>
@@ -76,8 +76,65 @@
 
   <section class="projects" id="projects" aria-labelledby="projectsTitle">
     <div class="projects__inner">
-      <h2 class="h2" id="projectsTitle">The research led to three more projects.</h2>
-      <div id="rows"></div>
+      <h2 class="h2" id="projectsTitle">Projects</h2>
+      <p class="lede projects__lede">Six projects from 2026, from a ten-agent research pipeline to a browser toolkit. All of them are public, so you can open each one and check the work.</p>
+    </div>
+
+    <div class="work" id="work">
+      <article class="card card--feature" data-shape="agents">
+        <a class="card__img" href="papers/multi-agent-whitepaper.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/projects/ten-agents.jpg" alt="" width="1200" height="661" loading="lazy"></a>
+        <div class="card__body">
+          <h3 class="h3">Ten-agent research</h3>
+          <p>I wrote equity research on my own, then built ten Claude agents to run the same process and check it. Four gather evidence, one values the company, a bull and a bear attack that value with numbers, a judge makes the call, a risk agent checks it against my portfolio and a writer produces the report.</p>
+          <div class="pairs" id="agentPairs"></div>
+          <p class="card__act"><button class="btn" type="button" data-open="multi-agent" aria-haspopup="dialog">Compare the two methods</button><a class="btn btn--ghost" href="papers/multi-agent-whitepaper.pdf" target="_blank" rel="noopener">White paper &#8599;</a><a class="btn btn--ghost" href="https://github.com/Vidwaansinghania/Multi-Agent-Equity-Research" target="_blank" rel="noopener">Code &#8599;</a></p>
+        </div>
+      </article>
+
+      <article class="card" data-shape="skills">
+        <a class="card__img" href="https://vidwaansinghania.github.io/Freetools.io/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/projects/freetools.jpg" alt="" width="960" height="600" loading="lazy"></a>
+        <div class="card__body">
+          <h3 class="h3">Freetools.io</h3>
+          <p>A free toolkit of 167 tools for PDFs, images, code and data that runs entirely in the browser. Nothing is uploaded: the page is locked so it can't make a network request, and your files stay on your device.</p>
+          <p class="card__act"><a class="btn" href="https://vidwaansinghania.github.io/Freetools.io/" target="_blank" rel="noopener">Open it &#8599;</a><a class="btn btn--ghost" href="https://github.com/Vidwaansinghania/Freetools.io" target="_blank" rel="noopener">Code &#8599;</a></p>
+          <p class="card__note">Inspired by <a href="https://jellykit.org/" target="_blank" rel="noopener">Jellykit.org</a>. The code started from paipiange's MIT-licensed jellykit-i18n.</p>
+        </div>
+      </article>
+
+      <article class="card" data-shape="reports">
+        <a class="card__img" href="https://github.com/Vidwaansinghania/The-House-Always-Wins" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/projects/house.jpg" alt="" width="960" height="600" loading="lazy"></a>
+        <div class="card__body">
+          <h3 class="h3">The House Always Wins</h3>
+          <p>Members of the US Congress have to disclose their stock trades within 45 days, but the House posts each report as a PDF and the Senate keeps its search behind a firewall. This tracker reads both and turns them into a CSV of every trade and a one-page infographic. Its first build read 169 trades from ten reports filed in September 2026.</p>
+          <p class="card__act"><a class="btn" href="https://github.com/Vidwaansinghania/The-House-Always-Wins" target="_blank" rel="noopener">Code &#8599;</a></p>
+        </div>
+      </article>
+
+      <article class="card" data-shape="stages">
+        <a class="card__img" href="https://vidwaansinghania.github.io/I-to-E-Framework/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/projects/i-to-e.jpg" alt="" width="960" height="600" loading="lazy"></a>
+        <div class="card__body">
+          <h3 class="h3">I to E</h3>
+          <p>A five-stage method for redesigning how an organization runs, from diagnosis to a working operating model. I built it by putting four published models in order: McKinsey's twelve elements, Bain's focus areas, Accenture's five traits and KPMG's six function layers.</p>
+          <p class="card__act"><a class="btn" href="https://vidwaansinghania.github.io/I-to-E-Framework/" target="_blank" rel="noopener">Read the explainer &#8599;</a><a class="btn btn--ghost" href="https://github.com/Vidwaansinghania/I-to-E-Framework" target="_blank" rel="noopener">Code &#8599;</a></p>
+        </div>
+      </article>
+
+      <article class="card" data-shape="skills">
+        <a class="card__img" href="https://github.com/Vidwaansinghania/AI-Skills" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/projects/ai-skills.jpg" alt="" width="960" height="600" loading="lazy"></a>
+        <div class="card__body">
+          <h3 class="h3">AI skills</h3>
+          <p>Open-source skills that each give an AI model one job, written in plain Markdown so they work with any model. Where numbers matter, a Python script with tests does the checking. Seven are for analysts and finance teams, four handle study and job-search chores, one searches LinkedIn and Indeed for internships, and a starter kit sets up an AI-run research vault.</p>
+          <p class="card__act"><a class="btn" href="https://github.com/Vidwaansinghania/AI-Skills" target="_blank" rel="noopener">AI-Skills &#8599;</a><a class="btn btn--ghost" href="https://github.com/Vidwaansinghania/Productivity-Tools" target="_blank" rel="noopener">Productivity-Tools &#8599;</a><a class="btn btn--ghost" href="https://github.com/Vidwaansinghania/Internship-Scraper" target="_blank" rel="noopener">Internship-Scraper &#8599;</a><a class="btn btn--ghost" href="https://github.com/Vidwaansinghania/Vault-Build-and-Maintenance" target="_blank" rel="noopener">Starter kit &#8599;</a></p>
+        </div>
+      </article>
+
+      <article class="card card--wide" data-shape="skills">
+        <div class="card__body">
+          <h3 class="h3">A fix merged into Microsoft's SkillOpt</h3>
+          <p>SkillOpt-Sleep, part of Microsoft's open-source SkillOpt project, reads an AI agent's past sessions and marks each task a success or a failure from what the user said next. It matched words inside other words, so a request that mentioned "piano," counted as the user saying "no". My pull request switched it to whole-word matching, with tests, and it was merged on 28 November 2026.</p>
+          <p class="card__act"><a class="btn btn--ghost" href="https://github.com/microsoft/SkillOpt/pull/457" target="_blank" rel="noopener">The pull request &#8599;</a></p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -86,7 +143,7 @@
       <div class="who">
         <img src="assets/vidwaan.jpg" alt="Vidwaan Singhania in a dark suit and red tie, arms crossed, in front of concrete stairs" width="900" height="1551" loading="lazy">
         <div>
-          <p class="lede">I'm Vidwaan, a BCom student at UVic's Gustavson School of Business, class of 2027, on exchange at SKEMA Business School in Lille until December.</p>
+          <p class="lede">I'm Vidwaan, a BCom student at UVic's Gustavson School of Business, class of 2027, with an exchange term at SKEMA Business School in Lille in autumn 2026.</p>
           <p>I'm from Bangalore and study in Victoria. Away from work I shoot landscapes (<a href="https://500px.com/p/vidwaansinghania" rel="me noopener" target="_blank">500px</a>), play table tennis and follow F1.</p>
         </div>
       </div>

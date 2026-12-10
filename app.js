@@ -1,4 +1,4 @@
-/* The shelf site: forty reports on a shelf you can throw, the company's logo rising out of the water behind
+/* The shelf site: the reports on a shelf you can throw, the company's logo rising out of the water behind
    the one you stop on, and the projects and About below. Plain JavaScript, no libraries. */
 (function () {
   'use strict';
@@ -15,7 +15,7 @@
   function abs(href) { return /^https?:/.test(href) ? href : LIVE + href; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
-  /* Copy from the live site. Swap a project here to change the list. */
+  /* The featured project opens in a sheet. The other projects are cards written in index.html. */
   var PROJECTS = [
     {
       slug: 'multi-agent', shape: 'agents', title: 'Ten-agent research',
@@ -23,26 +23,17 @@
       headline: 'Ten agents argue over one valuation before anything gets a rating.',
       text: [
         'From June to October 2026 I wrote equity research on my own, then built a version of the same process run by ten Claude agents. Four gather evidence, one values the company, a bull and a bear attack that value with numbers, a judge makes the call, a risk agent checks it against my portfolio and a writer produces the report.',
-        'I ran both on seven companies and they agreed on five. The agents were more useful as auditors than as a second opinion: they caught a beta taken from the wrong company and a currency cost that made one of my buy instructions lose money. A run cost $71 to $88 in API fees.'
+        'I ran both on eight companies and they agreed on six. The agents were more useful as auditors than as a second opinion: they caught a beta taken from the wrong company and a currency cost that made one of my buy instructions lose money. A run cost $71 to $88 in API fees.'
       ],
-      table: [['Microsoft', 'Hold', 'Hold'], ['Coca-Cola', 'Hold', 'Hold'], ['Visa', 'Hold', 'Hold'], ['Moog', 'Hold', 'Hold'], ['Caterpillar', 'Hold', 'Hold'], ['Alphabet', 'Hold, $340', 'Sell, $268.81'], ['NVIDIA', 'Buy, $199', 'Hold, $158.66']],
+      table: [['Microsoft', 'Hold', 'Hold'], ['Coca-Cola', 'Hold', 'Hold'], ['Visa', 'Hold', 'Hold'], ['Moog', 'Hold', 'Hold'], ['Caterpillar', 'Hold', 'Hold'], ['Meta Platforms', 'Hold', 'Hold'], ['Alphabet', 'Hold, $340', 'Sell, $268.81'], ['NVIDIA', 'Buy, $199', 'Hold, $158.66']],
       links: [['Read the white paper', 'papers/multi-agent-whitepaper.pdf'], ['Code', 'https://github.com/Vidwaansinghania/Multi-Agent-Equity-Research']]
-    },
-    {
-      slug: 'i-to-e', shape: 'stages', title: 'I to E',
-      line: "A five-stage method for taking an organization's operating model from diagnosis to a working design.",
-      headline: 'From diagnosis to a working operating model in five stages.',
-      text: ['I to E is my method for redesigning how an organization runs. It has five stages and is built from four published frameworks.'],
-      links: [['Read the explainer', 'I-to-E-Framework/'], ['Code', 'https://github.com/Vidwaansinghania/I-to-E-Framework']]
-    },
-    {
-      slug: 'ai-skills', shape: 'skills', title: 'Fourteen AI skills',
-      line: 'Open-source skills that each give an AI model one job.',
-      headline: 'Fourteen small tools, and each does one job.',
-      text: ['Each skill gives an AI model a single task. They include a four-role investment committee, a variance commentary checker, an internship search and study tools. All are open source on GitHub.'],
-      links: [['See them on GitHub', 'https://github.com/Vidwaansinghania?tab=repositories']]
     }
   ];
+
+  /* the filter counts come from the list, so they stay right when a report is added */
+  var counts = { all: REPORTS.length, agents: REPORTS.filter(function (r) { return r.method === 'agents'; }).length };
+  ['buy', 'hold', 'sell'].forEach(function (k) { counts[k] = REPORTS.filter(function (r) { return r.rating === k; }).length; });
+  document.querySelectorAll('.chip small').forEach(function (s) { var f = s.parentNode.dataset.f; if (f in counts) s.textContent = counts[f]; });
 
   /* =========================================================================================
      The shelf: 1:1 drag that keeps the grab point, momentum projected to a resting cover,
@@ -389,17 +380,19 @@
     if (court) stage.append(court);                            /* court.js adds its labels to the page; they move with the scene */
   }
 
-  var rows = $('rows'), rowEls = [];
+  /* the ten-agent card: its agreement pills come from the table, and its button opens the full story */
+  var openers = {};
   PROJECTS.forEach(function (p) {
-    var kids = [h('h3', { class: 'h3', text: p.title }), h('p', { class: 'row__line', text: p.line })];
-    if (p.table) kids.push(h('div', { class: 'pairs' }, [
-      h('span', {}, ['Agreed with me on ', h('b', { text: '5 of 7' })]),
-      h('span', {}, ['Split on ', h('b', { text: 'Alphabet' }), ' and ', h('b', { text: 'NVIDIA' })])
-    ]));
-    kids.push(h('span', { class: 'round', 'aria-hidden': 'true', text: '↗' }));
-    var row = h('button', { class: 'row', type: 'button', 'data-shape': p.shape, 'aria-haspopup': 'dialog' }, kids);
-    row.addEventListener('click', function () { openProject(p, row); });
-    rows.append(row); rowEls.push(row);
+    var btn = document.querySelector('[data-open="' + p.slug + '"]');
+    if (btn) { openers[p.slug] = btn; btn.addEventListener('click', function () { openProject(p, btn); }); }
+    var pills = $('agentPairs');
+    if (p.table && pills) {
+      var splits = p.table.filter(function (r) { return r[1].split(',')[0] !== r[2].split(',')[0]; }).map(function (r) { return r[0]; });
+      var named = [];
+      splits.forEach(function (n, i) { if (i) named.push(i === splits.length - 1 ? ' and ' : ', '); named.push(h('b', { text: n })); });
+      pills.append(h('span', {}, ['Agreed with me on ', h('b', { text: (p.table.length - splits.length) + ' of ' + p.table.length })]));
+      if (splits.length) pills.append(h('span', {}, ['Split on '].concat(named)));
+    }
   });
   function openProject(p, from) {
     sheetIt = null;
@@ -410,7 +403,7 @@
     var body = h('div', { class: 'psheet__body' });
     p.text.forEach(function (t) { body.append(h('p', { text: t })); });
     if (p.table) {
-      var t = h('table', {}, [h('caption', { text: 'Same seven stocks, two methods. Ratings as first issued.' }),
+      var t = h('table', {}, [h('caption', { text: 'The same ' + p.table.length + ' stocks, two methods. Ratings as first issued.' }),
         h('tr', {}, [h('th', { text: 'Company' }), h('th', { text: 'Mine' }), h('th', { text: 'Agents' })])]);
       /* a row is a split when the two ratings differ */
       p.table.forEach(function (r) { t.append(h('tr', r[1].split(',')[0] !== r[2].split(',')[0] ? { class: 'split' } : {}, r.map(function (c) { return h('td', { text: c }); }))); });
@@ -424,22 +417,25 @@
   }
 
   var navs = document.querySelectorAll('[data-nav]');
+  var cards = [].slice.call(document.querySelectorAll('.card'));
   function onScroll() {
     var vh = innerHeight, mid = vh * .5, wide = innerWidth >= 1000;
     var pTop = $('projects').getBoundingClientRect().top, aTop = $('about').getBoundingClientRect().top;
     var now = aTop < vh * .55 ? 'about' : pTop < vh * .6 ? 'projects' : 'research';
     var changed = now !== section;
     if (changed) { section = now; navs.forEach(function (a) { if (a.dataset.nav === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
+    /* once the cards reach the middle of the screen the sculpture steps back behind them and follows the card there */
+    var inCards = section === 'projects' && $('work').getBoundingClientRect().top < mid;
     if (section === 'about') morph('range');
     else if (section === 'projects') {
       var shape = 'agents';
-      rowEls.forEach(function (r) { var b = r.getBoundingClientRect(); var here = b.top < mid + 60 && b.bottom > mid - 60; r.classList.toggle('is-here', here); if (here) shape = r.dataset.shape; });
+      if (inCards) cards.forEach(function (c) { var b = c.getBoundingClientRect(); if (b.top < mid && b.bottom > mid) shape = c.dataset.shape; });
       morph(shape);
     } else if (changed) scheduleLogo();                        /* back on the shelf: its logo returns once it is ready */
-    if (Scene) Scene.dim(section === 'about' ? .32 : section === 'projects' ? (wide ? 1 : .55) : (wide ? .95 : .5));
+    if (Scene) Scene.dim(section === 'about' || inCards ? .32 : section === 'projects' ? (wide ? 1 : .55) : (wide ? .95 : .5));
     var x = 0, s = 1;
     if (wide && section === 'research') x = innerWidth * .2;
-    if (wide && section === 'projects') { x = innerWidth * .24; s = .84; }
+    if (wide && section === 'projects' && !inCards) { x = innerWidth * .24; s = .84; }
     sx.to(x); ss.to(s);
   }
   var ticking = false;
@@ -462,7 +458,7 @@
     history.replaceState(null, '', '#' + target);
     $(target).scrollIntoView({ behavior: 'auto' });
     var p = m[2] && PROJECTS.find(function (x) { return x.slug === m[2]; });
-    if (p) setTimeout(function () { openProject(p, rowEls[PROJECTS.indexOf(p)]); }, 120);
+    if (p && openers[p.slug]) setTimeout(function () { openProject(p, openers[p.slug]); }, 120);
     return true;
   }
   oldRoute();

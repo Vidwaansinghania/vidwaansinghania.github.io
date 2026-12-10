@@ -10,8 +10,8 @@ The personal website of Vidwaan Singhania, a BCom student at UVic Gustavson work
 
 | Page | Contents |
 |---|---|
-| Home | Opens on a shelf of all forty equity research reports. Drag or flick it, filter by rating, or search by company or ticker; the company's logo forms in particles behind the report you stop on. Opening a cover shows the rating and target, and the PDF can be read in the page. Every report has its own link, such as `#/r/nvidia-method-1` |
-| Projects | Ten-agent research, the I to E consulting method and fourteen open-source AI skills. The particle sculpture beside them changes with the one you are reading, and each opens with the full story and links |
+| Home | Opens on a shelf of all forty-five equity research reports. Drag or flick it, filter by rating, or search by company or ticker; the company's logo forms in particles behind the report you stop on. Opening a cover shows the rating and target, and the PDF can be read in the page. Every report has its own link, such as `#/r/nvidia-method-1` |
+| Projects | A full-width card for the ten-agent research, which opens the full story and a comparison with my own calls, then cards for Freetools.io, The House Always Wins, the I to E consulting method, the open-source AI skills and a fix merged into Microsoft's SkillOpt. The particle sculpture behind them changes with the project you are reading |
 | About | Background, skills, experience, leadership and case competitions |
 | Equity research | A separate page with every public report as a PDF, a rating filter and a table of the companies both methods cover |
 
@@ -36,7 +36,7 @@ shapes.js           the project sculptures
 court.js            the ten-agent courtroom
 beasts.js           the bull and bear models
 style.css           type, layout and colours
-assets/             photos, report covers, favicon and share image
+assets/             photos, report covers, project screenshots, favicon and share image
 assets/logos/       company logos
 assets/fonts/       JetBrains Mono, Source Sans 3 and Source Serif 4, with their licences
 assets/img/         report cover images for the equity research page, and images from the older design
